@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân loại Chó/Mèo Deep Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-lg bg-white shadow-2xl rounded-xl p-8 space-y-8">
+        <header class="text-center">
+            <h1 class="text-3xl font-bold text-gray-800">
+                <span class="text-red-500">Cat</span> 🐈 vs <span class="text-blue-500">Dog</span> 🐕 Classifier
+            </h1>
+            <p class="text-gray-500 mt-2">Sử dụng mô hình Transfer Learning MobileNetV2</p>
+        </header>
+        
+        <!-- Form tải ảnh -->
+        <form method="POST" enctype="multipart/form-data" class="space-y-6 border-2 border-dashed border-gray-300 rounded-lg p-6 hover:border-indigo-500 transition duration-300">
+            <label for="file" class="block text-lg font-medium text-gray-700">Tải ảnh lên để dự đoán:</label>
+            <input 
+                type="file" 
+                id="file" 
+                name="file" 
+                accept="image/*" 
+                required 
+                class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+            >
+            <button type="submit" class="w-full py-2 px-4 border border-transparent rounded-full shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150">
+                Dự đoán
+            </button>
+        </form>
+
+        {% if prediction_result %}
+            <div class="result-card p-6 rounded-lg border-4 {% if 'Dog' in prediction_result.class %}border-blue-300 bg-blue-50{% else %}border-red-300 bg-red-50{% endif %} transition duration-500 ease-in-out">
+                
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+                    Kết Quả: {{ prediction_result.class }}
+                </h2>
+
+                {% if image_url %}
+                    <div class="mb-4 flex justify-center">
+                        <img src="{{ image_url }}" alt="Uploaded Image" class="max-w-full max-h-64 h-auto rounded-lg shadow-md object-cover">
+                    </div>
+                {% endif %}
+
+                <p class="text-lg text-gray-700 text-center">
+                    Độ tin cậy:
+                    <span class="font-extrabold {{ 'text-blue-600' if 'Dog' in prediction_result.class else 'text-red-600' }}">
+                        {{ prediction_result.confidence }}
+                    </span>
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
