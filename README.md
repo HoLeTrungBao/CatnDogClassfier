@@ -37,10 +37,5 @@ Bash
 python app.py
 Sau đó truy cập vào đường dẫn http://127.0.0.1:5000 trên trình duyệt.
 
-📋 Ghi chú
-Đảm bảo bạn đã có file cat_dog_model.h5 trong thư mục gốc.
-
-Nếu muốn huấn luyện lại mô hình, hãy chuẩn bị dữ liệu trong thư mục dataset và chạy python training.py.
-
 Cảm ơn bạn đã quan tâm đến dự án!
 
