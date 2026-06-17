@@ -1,9 +1,8 @@
 import os
 from PIL import Image
-import tensorflow as tf
 
-# Đường dẫn đến thư mục dataset (chứa các thư mục train và validation)
-BASE_DIR = './dataset'
+from ml_core import BASE_DIR
+
 count_deleted = 0
 
 def clean_directory(root_dir):

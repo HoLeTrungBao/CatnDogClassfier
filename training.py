@@ -4,10 +4,9 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Dropout
 import os
 
-# ================= 1️⃣ DATASET =================
-train_dir = r'D:\DSS\HoLeTrungBao_2374802010030_lab9\dataset\train'
-val_dir   = r'D:\DSS\HoLeTrungBao_2374802010030_lab9\dataset\validation'
+from ml_core import TRAIN_DIR as train_dir, VAL_DIR as val_dir, IMG_SIZE, MODEL_PATH
 
+# ================= 1️⃣ DATASET =================
 # Kiểm tra folder
 if not os.path.exists(train_dir) or not os.path.exists(val_dir):
     raise FileNotFoundError("Folder train hoặc validation không tồn tại!")
@@ -26,21 +25,21 @@ val_datagen = ImageDataGenerator(rescale=1./255)
 
 train_generator = train_datagen.flow_from_directory(
     train_dir,
-    target_size=(150,150),
+    target_size=IMG_SIZE,
     batch_size=32,
     class_mode='binary'
 )
 
 val_generator = val_datagen.flow_from_directory(
     val_dir,
-    target_size=(150,150),
+    target_size=IMG_SIZE,
     batch_size=32,
     class_mode='binary'
 )
 
 # ================= 2️⃣ BUILD MODEL =================
 model = Sequential([
-    Conv2D(32, (3,3), activation='relu', input_shape=(150,150,3)),
+    Conv2D(32, (3,3), activation='relu', input_shape=(IMG_SIZE[0], IMG_SIZE[1], 3)),
     MaxPooling2D(2,2),
     
     Conv2D(64, (3,3), activation='relu'),
@@ -71,5 +70,5 @@ history = model.fit(
 )
 
 # ================= 4️⃣ SAVE MODEL =================
-model.save('cat_dog_model.h5')
-print("Training hoàn tất, model được lưu là cat_dog_model.h5")
+model.save(MODEL_PATH)
+print(f"Training hoàn tất, model được lưu là {MODEL_PATH}")

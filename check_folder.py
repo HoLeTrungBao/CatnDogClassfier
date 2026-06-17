@@ -1,6 +1,5 @@
 import os
-train_dir = r'D:\DSS\HoLeTrungBao_2374802010030_lab9\dataset\train'
-test_dir = r'D:\DSS\HoLeTrungBao_2374802010030_lab9\dataset\validation'
+from ml_core import TRAIN_DIR as train_dir, VAL_DIR as test_dir
 
 print("Train folder exists:", os.path.exists(train_dir))
 print("Test folder exists:", os.path.exists(test_dir))
